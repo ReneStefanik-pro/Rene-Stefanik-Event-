@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Showcase 2026 | Predstavenie aplikácií</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #000000;
+            --card-bg: #161617;
+            --card-border: rgba(255, 255, 255, 0.1);
+            --text-primary: #f5f5f7;
+            --text-secondary: #86868b;
+            --accent: #2997ff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 0 80px;
+        }
+
+        .badge {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            line-height: 1.05;
+            margin-bottom: 20px;
+            background: linear-gradient(180deg, #ffffff 0%, #a1a1a6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            color: var(--text-secondary);
+            max-width: 650px;
+            margin: 0 auto;
+            letter-spacing: -0.01em;
+        }
+
+        /* Bento Grid rozloženie */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 28px;
+            padding: 36px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease;
+        }
+
+        .card.unlocked:hover {
+            transform: scale(1.015);
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+
+        .card-header {
+            margin-bottom: 30px;
+        }
+
+        .step-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .card h2 {
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: -0.03em;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            font-size: 16px;
+        }
+
+        /* Zamknutý stav */
+        .lock-overlay {
+            background: rgba(22, 22, 23, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-top: 1px solid var(--card-border);
+            margin: 20px -36px -36px -36px;
+            padding: 24px 36px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .timer {
+            font-variant-numeric: tabular-nums;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+        }
+
+        .timer-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            display: block;
+        }
+
+        /* Odomknuté tlačidlo */
+        .btn-demo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--text-primary);
+            color: #000000;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            padding: 14px 24px;
+            border-radius: 980px;
+            transition: background 0.2s ease, transform 0.2s ease;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .btn-demo:hover {
+            background: #ffffff;
+            transform: scale(1.02);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 80px;
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <span class="badge">Live Web Design Event</span>
+        <h1>Budúcnosť na webe.<br>Odhalená postupne.</h1>
+        <p class="subtitle">Sledujte živé predstavenie mojich najnovších webových aplikácií. Každý projekt sa sprístupní presne v momente jeho prezentácie.</p>
+    </header>
+
+    <main class="bento-grid" id="apps-container">
+        <!-- Karta 1 -->
+        <article class="card" data-unlock-time="2026-12-30T14:25:00">
+            <div class="card-header">
+                <span class="step-label">01 / Úvodný projekt</span>
+                <h2>Aplikácia Alpha</h2>
+                <p>Minimalistický nástroj na správu projektov a tímovú spoluprácu v reálnom čase.</p>
+            </div>
+            
+            <div class="lock-overlay" data-lock-box>
+                <div>
+                    <span class="timer-label">Odhalenie o</span>
+                    <span class="timer" data-countdown>Načítavam...</span>
+                </div>
+                <span>🔒</span>
+            </div>
+
+            <a href="https://tvoja-aplikacia-1.sk" target="_blank" class="btn-demo hidden" data-action-btn>
+                Spustiť živú ukážku →
+            </a>
+        </article>
+
+        <!-- Karta 2 -->
+        <article class="card" data-unlock-time="2026-12-30T15:00:00">
+            <div class="card-header">
+                <span class="step-label">02 / Hlavný bod</span>
+                <h2>Aplikácia Beta</h2>
+                <p>Automatizácia fakturácie a klientskych portálov s dôrazom na bleskovú rýchlosť.</p>
+            </div>
+            
+            <div class="lock-overlay" data-lock-box>
+                <div>
+                    <span class="timer-label">Odhalenie o</span>
+                    <span class="timer" data-countdown>Načítavam...</span>
+                </div>
+                <span>🔒</span>
+            </div>
+
+            <a href="https://tvoja-aplikacia-2.sk" target="_blank" class="btn-demo hidden" data-action-btn>
+                Spustiť živú ukážku →
+            </a>
+        </article>
+
+        <!-- Karta 3 -->
+        <article class="card" data-unlock-time="2026-12-30T15:30:00">
+            <div class="card-header">
+                <span class="step-label">03 / Prekvapenie</span>
+                <h2>Aplikácia Gamma</h2>
+                <p>Interaktívny konfigurátor produktov postavený na moderných webových technológiách.</p>
+            </div>
+            
+            <div class="lock-overlay" data-lock-box>
+                <div>
+                    <span class="timer-label">Odhalenie o</span>
+                    <span class="timer" data-countdown>Načítavam...</span>
+                </div>
+                <span>🔒</span>
+            </div>
+
+            <a href="https://tvoja-aplikacia-3.sk" target="_blank" class="btn-demo hidden" data-action-btn>
+                Spustiť živú ukážku →
+            </a>
+        </article>
+    </main>
+
+    <footer>
+        <p>© 2026 Tvoje Meno / Štúdio. Všetky práva vyhradené.</p>
+    </footer>
+</div>
+
+<script>
+    function updateTimers() {
+        const now = new Date().getTime();
+        const cards = document.querySelectorAll('.card');
+
+        cards.forEach(card => {
+            const unlockTimeStr = card.getAttribute('data-unlock-time');
+            const unlockTime = new Date(unlockTimeStr).getTime();
+            const distance = unlockTime - now;
+
+            const lockBox = card.querySelector('[data-lock-box]');
+            const actionBtn = card.querySelector('[data-action-btn]');
+            const countdownEl = card.querySelector('[data-countdown]');
+
+            if (distance <= 0) {
+                // Čas vypršal -> odomknúť odkaz
+                lockBox.classList.add('hidden');
+                actionBtn.classList.remove('hidden');
+                card.classList.add('unlocked');
+            } else {
+                // Ešte je zamknuté -> počítať čas
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                let timeText = '';
+                if (days > 0) timeText += `${days}d `;
+                timeText += `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+                
+                countdownEl.textContent = timeText;
+            }
+        });
+    }
+
+    // Spustiť hneď a aktualizovať každú sekundu
+    updateTimers();
+    setInterval(updateTimers, 1000);
+</script>
+
+</body>
+</html>
